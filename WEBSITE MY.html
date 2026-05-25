@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+KAMOYDEV MC | Minecraft Services
+</title>
+
+<link rel="icon" href="https://files.catbox.moe/468ryp.jpeg" type="image/png">
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+   *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#efefef;
+color:#111;
+overflow-x:hidden;
+}
+
+
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:16px 5%;
+background:rgba(255,255,255,0.92);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:999;
+border-bottom:1px solid #dcdcdc;
+}
+
+.logo{
+font-size:25px;
+font-weight:700;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-img{
+width:40px;
+height:40px;
+border-radius:50%;
+object-fit:cover;
+}
+
+
+.verified-badge{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:20px;
+height:20px;
+background:#1d9bf0;
+color:white;
+border-radius:50%;
+font-size:12px;
+font-weight:bold;
+margin-left:6px;
+position:relative;
+top:-2px;
+box-shadow:0 2px 8px rgba(29,155,240,.4);
+}
+
+.logo span{
+
+color:#777;
+}
+
+.nav-links{
+display:flex;
+gap:18px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#111;
+font-size:15px;
+font-weight:600;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:#777;
+}
+
+
+
+.hero{
+padding:120px 5% 70px;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:auto;
+padding-bottom:40px;
+background:linear-gradient(135deg,#ffffff,#dcdcdc);
+}
+
+.hero-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+max-width:1300px;
+width:100%;
+}
+
+.hero-text h1{
+font-size:68px;
+line-height:78px;
+margin-bottom:18px;
+}
+
+.hero-text span{
+color:#6d6d6d;
+}
+
+.hero-text p{
+font-size:17px;
+line-height:30px;
+color:#444;
+margin-bottom:22px;
+max-width:650px;
+}
+
+.hero-buttons{
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:14px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+display:inline-block;
+}
+
+.btn-dark{
+background:#111;
+color:white;
+}
+
+.btn-dark:hover{
+transform:translateY(-4px);
+}
+
+.btn-light{
+background:white;
+color:black;
+border:1px solid #d8d8d8;
+}
+
+.btn-light:hover{
+transform:translateY(-4px);
+}
+
+.hero-image{
+display:flex;
+justify-content:center;
+}
+
+.hero-image img{
+width:100%;
+max-width:520px;
+border-radius:28px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+object-fit:cover;
+}
+
+
+
+section{
+padding:65px 5%;
+}
+
+.section-title{
+font-size:40px;
+margin-bottom:12px;
+text-align:center;
+}
+
+.section-desc{
+text-align:center;
+color:#666;
+margin-bottom:35px;
+font-size:15px;
+}
+
+
+
+.profile-box{
+background:white;
+border-radius:28px;
+padding:35px;
+display:flex;
+gap:30px;
+align-items:center;
+box-shadow:0 5px 18px rgba(0,0,0,.06);
+max-width:1200px;
+margin:auto;
+flex-wrap:wrap;
+}
+
+.profile-box img{
+width:230px;
+height:230px;
+border-radius:22px;
+object-fit:cover;
+background:#ddd;
+}
+
+.profile-content{
+flex:1;
+min-width:280px;
+}
+
+.profile-content h2{
+font-size:36px;
+margin-bottom:12px;
+}
+
+.profile-content p{
+line-height:30px;
+color:#555;
+}
+
+
+
+.stats{
+margin-top:25px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;
+}
+
+.stat-card{
+background:#f6f6f6;
+padding:20px;
+border-radius:18px;
+}
+
+.stat-card h3{
+font-size:28px;
+margin-bottom:5px;
+}
+
+
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+gap:25px;
+max-width:1300px;
+margin:auto;
+}
+
+.service-card{
+background:white;
+border-radius:24px;
+overflow:hidden;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.service-card:hover{
+transform:translateY(-6px);
+}
+
+.service-card img{
+width:100%;
+height:210px;
+object-fit:cover;
+}
+
+.service-content{
+padding:24px;
+}
+
+.service-content h3{
+font-size:25px;
+margin-bottom:10px;
+}
+
+.service-content p{
+line-height:28px;
+color:#555;
+margin-bottom:18px;
+}
+
+
+
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:1300px;
+margin:auto;
+}
+
+.portfolio-item{
+background:white;
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+.portfolio-item img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.portfolio-item div{
+padding:18px;
+}
+
+.portfolio-item h3{
+margin-bottom:8px;
+}
+
+
+
+footer{
+background:#dcdcdc;
+padding:35px 5%;
+margin-top:50px;
+}
+
+.footer-content{
+max-width:1300px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.footer-box h3{
+margin-bottom:12px;
+}
+
+.footer-box p{
+color:#444;
+line-height:28px;
+}
+
+.copyright{
+text-align:center;
+margin-top:25px;
+color:#555;
+font-size:14px;
+}
+
+
+
+.float-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+background:#111;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+font-size:28px;
+text-decoration:none;
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+z-index:999;
+}
+
+
+
+@media(max-width:1000px){
+
+.hero-container{
+grid-template-columns:1fr;
+}
+
+.hero-text{
+text-align:center;
+}
+
+.hero-text p{
+margin:auto auto 22px;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.hero-text h1{
+font-size:52px;
+line-height:60px;
+}
+
+}
+
+@media(max-width:700px){
+
+nav{
+padding:14px 5%;
+}
+
+.nav-links{
+display:none;
+}
+
+.hero{
+padding-top:110px;
+}
+
+.hero-text h1{
+font-size:42px;
+line-height:50px;
+}
+
+.section-title{
+font-size:32px;
+}
+
+.profile-box{
+padding:24px;
+}
+
+.profile-box img{
+width:100%;
+height:300px;
+}
+
+}
+  
+img{
+max-width:100%;
+height:auto;
+loading:lazy;
+}
+
+.hero-image img,
+.service-card,
+.portfolio-item,
+.profile-box,
+.btn{
+transform:translateZ(0);
+will-change:transform;
+backface-visibility:hidden;
+}
+
+*{
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+
+html{
+text-rendering:optimizeLegibility;
+}
+
+</style>
+ </head>
+ <body>
+  <!-- NAVBAR -->
+  <nav>
+   <div class="logo">
+
+<img src="https://files.catbox.moe/2mw8e5.png" class="logo-img">
+
+KAMOYDEV <span>MC</span>
+
+</div>
+   <div class="nav-links">
+    <a href="#about">
+     Profil
+    </a>
+    <a href="#services">
+     Layanan
+    </a>
+    <a href="#portfolio">
+     Portfolio
+    </a>
+    <a href="#contact">
+     Kontak
+    </a>
+   </div>
+  </nav>
+  <!-- HERO -->
+  <div class="hero">
+   <div class="hero-container">
+    <div class="hero-text">
+     <h1>
+      Professional
+      <span>
+       Minecraft
+      </span>
+      <br/>
+      Server Developer
+     </h1>
+     <p>
+      Layanan setup server Minecraft profesional dengan kualitas premium, aman, stabil, anti lag, dan dikerjakan langsung oleh developer berpengalaman.
+     </p>
+     <div class="hero-buttons">
+      <a class="btn btn-dark" href="https://wa.me/6285189774327">
+       Pesan Sekarang
+      </a>
+      <a class="btn btn-light" href="#services">
+       Lihat Layanan
+      </a>
+     </div>
+    </div>
+    <div class="hero-image">
+     <img src="https://files.catbox.moe/2oc7ts.jpg"/>
+    </div>
+   </div>
+  </div>
+  <!-- PROFILE -->
+  <section id="about">
+   <h1 class="section-title">
+    Tentang Saya
+   </h1>
+   <p class="section-desc">
+    Developer Minecraft Server Profesional &amp; Berpengalaman
+   </p>
+   <div class="profile-box">
+    <img src="https://files.catbox.moe/fj1ykc.png"/>
+    <div class="profile-content">
+     <h2>
+      KAMOYDEV MC
+     </h2>
+     <p>
+      Umur 20 Tahun • Minecraft Server Developer
+     </p>
+     <br/>
+     <p>
+      Berpengalaman dalam setup server, development, plugin premium, keamanan server, optimasi performa, backup server, dan maintenance dengan hasil rapi, stabil, dan profesional.
+     </p>
+     <div class="stats">
+      <div class="stat-card">
+       <h3>
+        100+
+       </h3>
+       <p>
+        Project Server
+       </p>
+      </div>
+      <div class="stat-card">
+       <h3>
+        Fast
+       </h3>
+       <p>
+        Response Support
+       </p>
+      </div>
+      <div class="stat-card">
+       <h3>
+        24/7
+       </h3>
+       <p>
+        Maintenance
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- SERVICES -->
+  <section id="services">
+   <h1 class="section-title">
+    Layanan Kami
+   </h1>
+   <p class="section-desc">
+    Berbagai kebutuhan Minecraft server profesional
+   </p>
+   <div class="services-grid">
+    <div class="service-card">
+     <img src="https://files.catbox.moe/zxxsvr.png"/>
+     <div class="service-content">
+      <h3>
+       JASA SETUP SERVER
+      </h3>
+      <p>
+       🚀 WUJUDKAN SERVER MINECRAFT IMPIANMU!<br><br>
+
+💰 START FROM <b>5K - 100K</b><br><br>
+
+🛠 <b>Layanan Kami:</b><br>
+✓ Setup Server<br>
+✓ Plugin & Config<br>
+✓ Development System<br>
+✓ Keamanan Server<br>
+✓ Optimasi Performa<br>
+✓ Fast Support<br><br>
+
+💎 <b>Keunggulan:</b><br>
+✓ Profesional & Berpengalaman<br>
+✓ Aman & Terpercaya<br>
+✓ Hasil Rapi dan Berkualitas<br>
+✓ Fast Response<br>
+✓ Garansi Layanan<br><br>
+
+⚡ <b>Server impianmu, kami wujudkan!</b>
+      </p>
+      <a class="btn btn-dark" href="https://wa.me/6285189774327">
+       Pesan Sekarang
+      </a>
+     </div>
+    </div>
+    <div class="service-card">
+     <img src="https://files.catbox.moe/2b3iwl.png"/>
+     <div class="service-content">
+      <h3>
+       Sewa Developer
+      </h3>
+      <p>
+       🚀 <b>Sewa Developer Minecraft Aman & Terpercaya</b><br><br>
+
+Melayani segala kebutuhan server Minecraft dengan hasil profesional, aman, dan berkualitas.<br><br>
+
+Bebas request fitur, sistem, plugin, setup, config, lobby, rank, menu, dan kebutuhan server lainnya tanpa biaya tambahan.<br><br>
+
+Semua akan dikerjakan, diatur, dan disiapkan langsung oleh developer hingga server siap digunakan.<br><br>
+
+⚡ Fast response, pengerjaan rapi, dan garansi tersedia.
+      </p>
+      <a class="btn btn-dark" href="https://wa.me/6285189774327">
+       Pesan Sekarang
+      </a>
+     </div>
+    </div>
+    <div class="service-card">
+     <img src="https://files.catbox.moe/xg2ggr.png"/>
+     <div class="service-content">
+      <h3>
+       Backup Server Premium
+      </h3>
+      <p>
+       💎 <b>Paket Server Minecraft</b><br><br>
+
+⚔ SURVIVAL ECONOMY — <b>30K - 50K</b><br>
+⚔ SURVIVAL RPG — <b>35K - 50K</b><br>
+⚔ SURVIVAL SKYBLOCK — <b>30K</b><br>
+⚔ SURVIVAL EARTH PREMIUM — <b>35K</b><br>
+⚔ SURVIVAL LIFESTEAL PREMIUM — <b>35K</b><br>
+🌐 CUSTOM NETWORK — <b>150K</b><br><br>
+
+✨ Dan berbagai backup serta kebutuhan server lainnya tersedia.
+      </p>
+      <a class="btn btn-dark" href="https://wa.me/6285189774327">
+       Pesan Sekarang
+      </a>
+     </div>
+    </div>
+    <div class="service-card">
+     <img src="https://files.catbox.moe/2q342g.png"/>
+     <div class="service-content">
+      <h3>
+       Plugin Premium
+      </h3>
+      <p>
+       Plugin Minecraft premium original dan berlisensi resmi dengan harga reseller lebih hemat dan support tersedia dan semua jenis plugin yang anda butuhkan ada di store kami.
+      </p>
+      <a class="btn btn-dark" href="https://wa.me/6285189774327">
+       Pesan Sekarang
+      </a>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+   <h1 class="section-title">
+    Tentang KAMOYDEV 🔥
+   </h1>
+   <p class="section-desc">
+    Beberapa preview layanan dan tampilan project
+   </p>
+   <div class="portfolio-grid">
+    <div class="portfolio-item">
+     <img src="https://files.catbox.moe/1etkue.jpeg"/>
+     <div>
+      <h3>
+       DEVELOPER BERPENGALAMAN
+      </h3>
+      <p>
+       Developer yang handal dalam setup server dan ganteng 🗿.
+      </p>
+     </div>
+    </div>
+    <div class="portfolio-item">
+     <img src="https://files.catbox.moe/468ryp.jpeg"/>
+     <div>
+      <h3>
+       PLUGIN PREMIUM
+      </h3>
+      <p>
+       Pembuatan plugin dan berlicency dari spoigot dan builtblit.
+      </p>
+     </div>
+    </div>
+    <div class="portfolio-item">
+     <img src="https://files.catbox.moe/c69hi9.jpeg"/>
+     <div>
+      <h3>
+       SERVER PROTECTION SECURITY
+      </h3>
+      <p>
+       Server lebih aman dan anti hack serta backup server propesional.
+      </p>
+     </div>
+    </div>
+    <div class="portfolio-item">
+     <img src="https://files.catbox.moe/p3azs3.png"/>
+     <div>
+      <h3>
+       SEEVER STABIL DAN MODERN
+      </h3>
+      <p>
+       server stabil,ringan dan anti lag serta server yang modern dan update terbaru.
+      </p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- FOOTER -->
+  <footer id="contact">
+   <div class="footer-content">
+    <div class="footer-box">
+     <h3>
+      KAMOYDEV MC
+     </h3>
+     <p>
+      Professional Minecraft Server Developer dengan layanan premium dan support terpercaya.
+     </p>
+    </div>
+    <div class="footer-box">
+     <h3>
+      WhatsApp
+     </h3>
+     <p>
+      085189774327
+     </p>
+    </div>
+    <div class="footer-box">
+     <h3>
+      Layanan
+     </h3>
+     <p>
+      Setup Server
+      <br/>
+      Sewa Developer
+      <br/>
+      Backup Server
+      <br/>
+      Plugin Premium
+     </p>
+    </div>
+   </div>
+   <div class="copyright">
+    © 2026 KAMOYDEV MC — All Rights Reserved
+   </div>
+  </footer>
+  <a class="float-btn" href="https://wa.me/6285189774327">
+   ✆
+  </a>
+
+<!-- IMAGE PREVIEW -->
+
+<div id="imgModal" class="img-modal">
+    <span class="close-modal">&times;</span>
+    <img id="fullImage">
+</div>
+
+<style>
+
+.img-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.95);
+justify-content:center;
+align-items:center;
+z-index:99999;
+padding:20px;
+}
+
+.img-modal img{
+max-width:95%;
+max-height:95%;
+border-radius:12px;
+}
+
+.close-modal{
+position:absolute;
+top:20px;
+right:30px;
+font-size:40px;
+color:white;
+cursor:pointer;
+}
+
+.preview-image{
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+const images=document.querySelectorAll("img");
+
+const modal=document.getElementById("imgModal");
+const fullImage=document.getElementById("fullImage");
+
+images.forEach(img=>{
+
+img.classList.add("preview-image");
+
+img.onclick=()=>{
+
+fullImage.src=img.src;
+modal.style.display="flex";
+
+}
+
+});
+
+modal.onclick=()=>{
+
+modal.style.display="none";
+
+}
+
+</script>
+ </body>
+</html>
